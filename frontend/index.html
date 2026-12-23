@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Placement Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Student Placement Tracker</h1>
+    <p class="subtitle">Track companies, tests and interviews in one place.</p>
+
+    <div class="card" id="authCard">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+
+      <hr>
+
+      <h2>Register</h2>
+      <input type="text" id="registerName" placeholder="Full name">
+      <input type="email" id="registerEmail" placeholder="Email">
+      <input type="password" id="registerPassword" placeholder="Password">
+      <button onclick="register()">Register</button>
+
+      <p id="authMessage"></p>
+    </div>
+
+    <div class="card hidden" id="dashboardCard">
+      <h2 id="welcomeText">Dashboard</h2>
+
+      <div class="stats">
+        <div>Total<br><strong id="totalCount">0</strong></div>
+        <div>Applied<br><strong id="appliedCount">0</strong></div>
+        <div>Test<br><strong id="testCount">0</strong></div>
+        <div>Interview<br><strong id="interviewCount">0</strong></div>
+        <div>Offer<br><strong id="offerCount">0</strong></div>
+        <div>Rejected<br><strong id="rejectedCount">0</strong></div>
+      </div>
+
+      <h3>Add Application</h3>
+      <input type="text" id="company" placeholder="Company name">
+      <input type="text" id="role" placeholder="Role">
+      <input type="date" id="appliedDate">
+      <select id="status">
+        <option>Applied</option>
+        <option>Test</option>
+        <option>Interview</option>
+        <option>Offer</option>
+        <option>Rejected</option>
+      </select>
+      <input type="text" id="notes" placeholder="Notes">
+      <button onclick="addApplication()">Add Application</button>
+
+      <h3>My Applications</h3>
+      <input type="text" id="searchBox" placeholder="Search company" oninput="loadApplications()">
+      <div id="applicationsList"></div>
+
+      <button class="secondary" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
